@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SAW Enlistment</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0a0a0a;
+    color: white;
+}
+
+header {
+    background: #8b0000;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+    letter-spacing: 3px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: #111;
+    border: 1px solid red;
+    color: white;
+}
+
+button {
+    background: red;
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkred;
+}
+
+#adminBtn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#adminPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    color: white;
+    display: none;
+    overflow: auto;
+    padding: 40px;
+}
+
+.applicationCard {
+    background: #1a1a1a;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid red;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>SAW</h1>
+    <p>Special Armed Wing Recruitment</p>
+</header>
+
+<button id="adminBtn">Admin</button>
+
+<div class="container">
+    <h2>Enlistment Application</h2>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="number" id="age" placeholder="Age">
+    <input type="text" id="country" placeholder="Country">
+
+    <select id="division">
+        <option>Infantry</option>
+        <option>Recon</option>
+        <option>Special Operations</option>
+        <option>Medical Unit</option>
+        <option>Intelligence</option>
+    </select>
+
+    <textarea id="reason" placeholder="Why do you want to join SAW?"></textarea>
+
+    <!-- NEW DISCORD QUESTION -->
+    <label>Did you join our Discord server?</label>
+    <select id="discordJoin">
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <button onclick="submitApp()">Submit Application</button>
+</div>
+
+<div id="adminPanel">
+    <h1>All Applications</h1>
+    <div id="applicationsList"></div>
+</div>
+
+<script>
+let applications = [];
+
+function submitApp() {
+    let app = {
+        name: document.getElementById("name").value,
+        age: document.getElementById("age").value,
+        country: document.getElementById("country").value,
+        division: document.getElementById("division").value,
+        reason: document.getElementById("reason").value,
+        discord: document.getElementById("discordJoin").value
+    };
+
+    applications.push(app);
+    alert("Application Submitted!");
+
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("country").value = "";
+    document.getElementById("reason").value = "";
+}
+
+document.getElementById("adminBtn").onclick = function() {
+    let pass = prompt("Enter Admin Code:");
+    if(pass === "SAWKINGPLEKI") {
+        showApplications();
+        document.getElementById("adminPanel").style.display = "block";
+    } else {
+        alert("Wrong Code");
+    }
+};
+
+function showApplications() {
+    let list = document.getElementById("applicationsList");
+    list.innerHTML = "";
+
+    applications.forEach(app => {
+        list.innerHTML += `
+            <div class="applicationCard">
+                <p><b>Name:</b> ${app.name}</p>
+                <p><b>Age:</b> ${app.age}</p>
+                <p><b>Country:</b> ${app.country}</p>
+                <p><b>Division:</b> ${app.division}</p>
+                <p><b>Reason:</b> ${app.reason}</p>
+                <p><b>Joined Discord:</b> ${app.discord}</p>
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
+saw-enlistment.html
